@@ -16,6 +16,8 @@
     "cal-sans": "^1.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "framer-motion": "^12.23.26",
+    "lodash": "^4.17.21",
     "lucide-react": "^0.560.0",
     "motion": "^12.23.26",
     "next": "16.0.8",

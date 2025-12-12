@@ -69,7 +69,7 @@ function Navbar() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.1, ease: "easeInOut" }}
-          className="bg-background absolute top-18 right-0 bottom-0 left-0 flex flex-col items-center justify-center gap-4 p-4 lg:hidden"
+          className="bg-background z-9999 absolute top-18 right-0 bottom-0 left-0 flex flex-col items-center justify-center gap-4 p-4 lg:hidden"
         >
           {navLinks.map((link) => (
             <MotionLink
