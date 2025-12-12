@@ -7,13 +7,12 @@ import { Menu } from "lucide-react";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ThemeToggle } from "./ui/theme-toggle";
-import { useTheme } from "next-themes";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const MotionLink = motion(Link);
-    const { theme, setTheme } = useTheme();
+
   const navLinks = [
     { name: "home", href: "/" },
     { name: "about", href: "/about" },
@@ -31,7 +30,8 @@ function Navbar() {
           src={"/logo.png"}
         />
       </div>
-      <div className="hidden gap-4 pr-4 lg:flex">
+
+      <div className="pr-3 hidden gap-4 lg:flex lg:justify-center lg:items-center">
         {navLinks.map((name) => {
           return (
             <MotionLink
@@ -50,6 +50,9 @@ function Navbar() {
             </MotionLink>
           );
         })}
+        <div>
+          <ThemeToggle />
+        </div>
       </div>
       <div className="flex lg:hidden">
         <Button

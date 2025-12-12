@@ -32,7 +32,9 @@ export default function RootLayout({
       <body
         className={`antialiased ${Satoshi.variable} ${instrumentSerif.variable} overflow-hidden`}
       >
-        <ThemeProvider defaultTheme="system">{children}</ThemeProvider>
+        <ThemeProvider attribute="class" defaultTheme="dark">
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
