@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import localFont from "next/font/local";
+import Navbar from "@/components/nav-bar";
+import { Instrument_Serif } from "next/font/google";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const Satoshi = localFont({
+  src: "../../public/font/Satoshi-Variable.ttf",
+  variable: "--font-satoshi",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  variable: "--font-instrumental-serif",
   subsets: ["latin"],
 });
 
@@ -25,9 +29,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`antialiased ${Satoshi.className} ${instrumentSerif.className} dark`}
       >
-        {children}
+        <main className="min-h-screen w-full bg-background">
+          <Navbar />
+          {children}
+        </main>
       </body>
     </html>
   );
