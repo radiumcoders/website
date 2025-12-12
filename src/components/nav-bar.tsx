@@ -20,7 +20,7 @@ function Navbar() {
     { name: "services", href: "/services" },
   ];
   return (
-    <nav className="border-primary/10 instrument z-9999 m-2 flex items-center justify-between rounded-md border p-1 lg:m-4 lg:mx-auto lg:max-w-4xl">
+    <nav className="instrument bg-background/90 z-9999 m-2 flex items-center justify-between rounded-md border p-1 backdrop-blur-2xl lg:m-4 lg:mx-auto lg:max-w-4xl">
       <div className="border-primary/10 flex items-center rounded-md border p-1">
         <Image
           alt="logo"
@@ -31,7 +31,7 @@ function Navbar() {
         />
       </div>
 
-      <div className="pr-3 hidden gap-4 lg:flex lg:justify-center lg:items-center">
+      <div className="hidden gap-4 pr-3 lg:flex lg:items-center lg:justify-center">
         {navLinks.map((name) => {
           return (
             <MotionLink
@@ -69,7 +69,7 @@ function Navbar() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.1, ease: "easeInOut" }}
-          className="bg-background z-9999 absolute top-18 right-0 bottom-0 left-0 flex flex-col items-center justify-center gap-4 p-4 lg:hidden"
+          className="bg-background absolute top-18 right-0 bottom-0 left-0 z-9999 flex flex-col items-center justify-center gap-4 p-4 lg:hidden"
         >
           {navLinks.map((link) => (
             <MotionLink
