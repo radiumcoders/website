@@ -3,6 +3,7 @@ import "./globals.css";
 import localFont from "next/font/local";
 import Navbar from "@/components/nav-bar";
 import { Instrument_Serif } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 
 const Satoshi = localFont({
   src: "../../public/font/Satoshi-Variable.ttf",
@@ -12,7 +13,7 @@ const Satoshi = localFont({
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
-  variable: "--font-instrumental-serif",
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
 });
 
@@ -27,14 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`antialiased ${Satoshi.className} ${instrumentSerif.className} dark`}
+        className={`antialiased ${Satoshi.variable} ${instrumentSerif.variable} overflow-hidden`}
       >
-        <main className="min-h-screen w-full bg-background">
-          <Navbar />
-          {children}
-        </main>
+        <ThemeProvider defaultTheme="system">{children}</ThemeProvider>
       </body>
     </html>
   );

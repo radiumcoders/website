@@ -1,13 +1,24 @@
+import Navbar from "@/components/nav-bar";
+import { DotScreenShader } from "@/components/dot-shader-background";
+
+
 export default function Home() {
-
-  let navItems = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
-  ];
-
   return (
-    <main className="w-full min-h-screen">
-    </main>
+    <>
+      <main className="bg-background flex h-screen w-full flex-col">
+        <header className="z-9999">
+          <Navbar />
+        </header>
+        <div className="absolute inset-0">
+          <DotScreenShader />
+        </div>
+        <div className="bg-background flex w-full flex-1 items-center justify-center">
+          <div className="font-instrument-serif -translate-y-12 p-4 text-6xl md:flex md:flex-col md:items-center md:justify-center md:text-7xl lg:text-8xl">
+            <span>Elevate Your Business with </span>
+            <span>a Perfect Website</span>
+          </div>
+        </div>
+      </main>
+    </>
   );
 }

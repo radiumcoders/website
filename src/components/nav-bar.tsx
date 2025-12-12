@@ -6,12 +6,14 @@ import { Button } from "./ui/button";
 import { Menu } from "lucide-react";
 import { useState } from "react";
 import { motion } from "motion/react";
+import { ThemeToggle } from "./ui/theme-toggle";
+import { useTheme } from "next-themes";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const MotionLink = motion(Link);
-
+    const { theme, setTheme } = useTheme();
   const navLinks = [
     { name: "home", href: "/" },
     { name: "about", href: "/about" },
@@ -19,7 +21,7 @@ function Navbar() {
     { name: "services", href: "/services" },
   ];
   return (
-    <nav className=" border-primary/10 font-instrument-serif m-2 flex items-center justify-between rounded-md border p-1 lg:m-4 lg:mx-auto lg:max-w-4xl">
+    <nav className="border-primary/10 instrument z-9999 m-2 flex items-center justify-between rounded-md border p-1 lg:m-4 lg:mx-auto lg:max-w-4xl">
       <div className="border-primary/10 flex items-center rounded-md border p-1">
         <Image
           alt="logo"
@@ -35,7 +37,11 @@ function Navbar() {
             <MotionLink
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.3 * navLinks.indexOf(name), ease: "easeInOut" }}
+              transition={{
+                duration: 0.3,
+                delay: 0.3 * navLinks.indexOf(name),
+                ease: "easeInOut",
+              }}
               key={name.href}
               href={name.href}
               className="text-primary/80 hover:text-primary text-lg font-medium"
@@ -59,14 +65,18 @@ function Navbar() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.1 , ease: "easeInOut"}}
+          transition={{ duration: 0.1, ease: "easeInOut" }}
           className="bg-background absolute top-18 right-0 bottom-0 left-0 flex flex-col items-center justify-center gap-4 p-4 lg:hidden"
         >
           {navLinks.map((link) => (
             <MotionLink
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.1 * navLinks.indexOf(link), ease: "easeInOut" }}
+              transition={{
+                duration: 0.3,
+                delay: 0.1 * navLinks.indexOf(link),
+                ease: "easeInOut",
+              }}
               key={link.href}
               href={link.href}
               className="text-primary/80 hover:text-primary text-5xl font-medium"
